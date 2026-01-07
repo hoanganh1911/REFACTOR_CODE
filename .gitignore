@@ -1,0 +1,77 @@
+# Build directories
+build/
+bin/
+obj/
+*.out
+*.elf
+*.bin
+*.hex
+*.map
+
+# Object files
+*.o
+*.obj
+*.a
+*.lib
+
+# Compiler/IDE generated files
+*.d
+*.su
+*.lst
+*.i
+*.s
+
+# Debug files
+*.dSYM/
+*.dwarf
+
+# IDE specific
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# Eclipse
+.metadata/
+.settings/
+.cproject
+.project
+
+# Keil
+*.uvopt
+*.uvoptx
+*.uvproj
+*.uvprojx
+*.plg
+*.axf
+*.lnp
+
+# IAR
+Debug/
+Release/
+*.dep
+*.ewd
+*.ewp
+*.eww
+
+# Logs
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Documentation generated
+html/
+latex/
+*.pdf
+
