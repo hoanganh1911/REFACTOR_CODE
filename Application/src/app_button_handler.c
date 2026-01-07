@@ -12,7 +12,7 @@
 #include "app_led_control.h"
 #include "bsp_button.h"
 #include "bsp_led.h"
-#include "hal_uart.h"
+#include "../../HAL/Inc/hal_uart.h"
 
 /*============================================================================*/
 /* PRIVATE VARIABLES                                                          */
@@ -102,6 +102,6 @@ static void App_Button2_Callback(BSP_BUTTON_t button)
 
 static void App_Button_SendDebugMessage(const char* message)
 {
-    HAL_UART_TransmitString(HAL_UART_1, message);
+    hal_uart_transmit_string(HAL_UART_1, message);
 }
 

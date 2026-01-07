@@ -33,7 +33,7 @@ typedef enum {
     HAL_TIMER_2,
     HAL_TIMER_3,
     HAL_TIMER_MAX
-} HAL_TIMER_Instance_t;
+} hal_timer_instance_t;
 
 /**
  * @brief Timer mode
@@ -41,7 +41,7 @@ typedef enum {
 typedef enum {
     HAL_TIMER_MODE_POLLING = 0,
     HAL_TIMER_MODE_INTERRUPT
-} HAL_TIMER_Mode_t;
+} hal_timer_mode_t;
 
 /**
  * @brief Timer status codes
@@ -50,21 +50,21 @@ typedef enum {
     HAL_TIMER_OK = 0,
     HAL_TIMER_ERROR,
     HAL_TIMER_INVALID_PARAM
-} HAL_TIMER_Status_t;
+} hal_timer_status_t;
 
 /**
  * @brief Timer callback function type
  */
-typedef void (*HAL_TIMER_Callback_t)(void);
+typedef void (*hal_timer_callback_t)(void);
 
 /**
  * @brief Timer configuration structure
  */
 typedef struct {
-    uint32_t                Period;         /**< Timer period in microseconds */
-    HAL_TIMER_Mode_t        Mode;           /**< Operating mode */
-    HAL_TIMER_Callback_t    Callback;       /**< Callback for interrupt mode */
-} HAL_TIMER_Config_t;
+    uint32_t                period;         /**< Timer period in microseconds */
+    hal_timer_mode_t        mode;           /**< Operating mode */
+    hal_timer_callback_t    callback;       /**< Callback for interrupt mode */
+} hal_timer_config_t;
 
 /*============================================================================*/
 /* PUBLIC FUNCTION PROTOTYPES                                                 */
@@ -76,55 +76,55 @@ typedef struct {
  * @param config Pointer to configuration structure
  * @return HAL_TIMER_OK if successful
  */
-HAL_TIMER_Status_t HAL_TIMER_Init(HAL_TIMER_Instance_t instance,
-                                  const HAL_TIMER_Config_t* config);
+hal_timer_status_t hal_timer_init(hal_timer_instance_t instance,
+                                  const hal_timer_config_t* config);
 
 /**
  * @brief Start timer
  * @param instance Timer instance
  * @return HAL_TIMER_OK if successful
  */
-HAL_TIMER_Status_t HAL_TIMER_Start(HAL_TIMER_Instance_t instance);
+hal_timer_status_t hal_timer_start(hal_timer_instance_t instance);
 
 /**
  * @brief Stop timer
  * @param instance Timer instance
  * @return HAL_TIMER_OK if successful
  */
-HAL_TIMER_Status_t HAL_TIMER_Stop(HAL_TIMER_Instance_t instance);
+hal_timer_status_t hal_timer_stop(hal_timer_instance_t instance);
 
 /**
  * @brief Get timer counter value
  * @param instance Timer instance
  * @return Current counter value
  */
-uint32_t HAL_TIMER_GetCount(HAL_TIMER_Instance_t instance);
+uint32_t hal_timer_get_count(hal_timer_instance_t instance);
 
 /**
  * @brief Reset timer counter
  * @param instance Timer instance
  * @return HAL_TIMER_OK if successful
  */
-HAL_TIMER_Status_t HAL_TIMER_Reset(HAL_TIMER_Instance_t instance);
+hal_timer_status_t hal_timer_reset(hal_timer_instance_t instance);
 
 /**
  * @brief De-initialize timer
  * @param instance Timer instance
  * @return HAL_TIMER_OK if successful
  */
-HAL_TIMER_Status_t HAL_TIMER_DeInit(HAL_TIMER_Instance_t instance);
+hal_timer_status_t hal_timer_deinit(hal_timer_instance_t instance);
 
 /**
  * @brief Delay in milliseconds
  * @param ms Delay time in milliseconds
  */
-void HAL_TIMER_DelayMs(uint32_t ms);
+void hal_timer_delay_ms(uint32_t ms);
 
 /**
  * @brief Delay in microseconds
  * @param us Delay time in microseconds
  */
-void HAL_TIMER_DelayUs(uint32_t us);
+void hal_timer_delay_us(uint32_t us);
 
 #ifdef __cplusplus
 }

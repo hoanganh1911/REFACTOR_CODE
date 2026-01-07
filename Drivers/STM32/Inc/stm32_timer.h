@@ -5,8 +5,8 @@
  * @date    2026-01-07
  */
 
-#ifndef MCU_TIMER_H
-#define MCU_TIMER_H
+#ifndef STM32_TIMER_H
+#define STM32_TIMER_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,12 +16,12 @@ extern "C" {
 /* INCLUDES                                                                   */
 /*============================================================================*/
 #include <stdint.h>
-#include "hal_timer.h"
+#include "../../HAL/Inc/hal_timer.h"
 
 /*============================================================================*/
 /* TYPES                                                                      */
 /*============================================================================*/
-typedef void (*MCU_TIMER_IRQCallback_t)(HAL_TIMER_Instance_t instance);
+typedef void (*MCU_TIMER_IRQCallback_t)(hal_timer_instance_t instance);
 
 /*============================================================================*/
 /* PUBLIC FUNCTION PROTOTYPES                                                 */
@@ -31,40 +31,40 @@ typedef void (*MCU_TIMER_IRQCallback_t)(HAL_TIMER_Instance_t instance);
  * @brief Initialize Timer peripheral (register-level)
  * @return 0 if successful, -1 on error
  */
-int MCU_TIMER_Init(HAL_TIMER_Instance_t instance, 
+int MCU_TIMER_Init(hal_timer_instance_t instance, 
                    uint32_t period,
-                   HAL_TIMER_Mode_t mode);
+                   hal_timer_mode_t mode);
 
 /**
  * @brief Start timer (register-level)
  */
-void MCU_TIMER_Start(HAL_TIMER_Instance_t instance);
+void MCU_TIMER_Start(hal_timer_instance_t instance);
 
 /**
  * @brief Stop timer (register-level)
  */
-void MCU_TIMER_Stop(HAL_TIMER_Instance_t instance);
+void MCU_TIMER_Stop(hal_timer_instance_t instance);
 
 /**
  * @brief Get timer counter value (register-level)
  */
-uint32_t MCU_TIMER_GetCount(HAL_TIMER_Instance_t instance);
+uint32_t MCU_TIMER_GetCount(hal_timer_instance_t instance);
 
 /**
  * @brief Reset timer counter (register-level)
  */
-void MCU_TIMER_Reset(HAL_TIMER_Instance_t instance);
+void MCU_TIMER_Reset(hal_timer_instance_t instance);
 
 /**
  * @brief Register callback for timer interrupt
  */
-void MCU_TIMER_RegisterCallback(HAL_TIMER_Instance_t instance,
+void MCU_TIMER_RegisterCallback(hal_timer_instance_t instance,
                                 MCU_TIMER_IRQCallback_t callback);
 
 /**
  * @brief De-initialize timer (register-level)
  */
-void MCU_TIMER_DeInit(HAL_TIMER_Instance_t instance);
+void MCU_TIMER_DeInit(hal_timer_instance_t instance);
 
 /**
  * @brief Blocking delay in milliseconds
@@ -80,5 +80,5 @@ void MCU_TIMER_DelayUs(uint32_t us);
 }
 #endif
 
-#endif /* MCU_TIMER_H */
+#endif /* STM32_TIMER_H */
 

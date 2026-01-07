@@ -8,8 +8,10 @@
 /*============================================================================*/
 /* INCLUDES                                                                   */
 /*============================================================================*/
-#include "hal_uart.h"
-#include "mcu_uart.h"   /* MCU-specific UART driver */
+#include "../Inc/hal_uart.h"
+/* TODO: Update to use platform-specific UART drivers */
+/* For now, keep compatibility with old structure */
+#include "../../Drivers/STM32/Inc/stm32_uart.h"
 #include <string.h>
 
 /*============================================================================*/
@@ -21,8 +23,8 @@ static bool s_uart_initialized[HAL_UART_MAX] = {false};
 /* PUBLIC FUNCTIONS                                                           */
 /*============================================================================*/
 
-HAL_UART_Status_t HAL_UART_Init(HAL_UART_Instance_t instance, 
-                                const HAL_UART_Config_t* config)
+hal_uart_status_t hal_uart_init(hal_uart_instance_t instance, 
+                                const hal_uart_config_t* config)
 {
     /* Validate parameters */
     if (instance >= HAL_UART_MAX || config == NULL) {
@@ -30,8 +32,8 @@ HAL_UART_Status_t HAL_UART_Init(HAL_UART_Instance_t instance,
     }
     
     /* Initialize UART using MCU-specific driver */
-    if (MCU_UART_Init(instance, config->BaudRate, config->WordLength,
-                      config->StopBits, config->Parity) != 0) {
+    if (MCU_UART_Init(instance, config->baudrate, config->wordlength,
+                      config->stopbits, config->parity) != 0) {
         return HAL_UART_ERROR;
     }
     
@@ -40,13 +42,13 @@ HAL_UART_Status_t HAL_UART_Init(HAL_UART_Instance_t instance,
     return HAL_UART_OK;
 }
 
-HAL_UART_Status_t HAL_UART_Transmit(HAL_UART_Instance_t instance,
-                                    const uint8_t* pData,
+hal_uart_status_t hal_uart_transmit(hal_uart_instance_t instance,
+                                    const uint8_t* p_data,
                                     uint16_t size,
                                     uint32_t timeout)
 {
     /* Validate parameters */
-    if (instance >= HAL_UART_MAX || pData == NULL || size == 0) {
+    if (instance >= HAL_UART_MAX || p_data == NULL || size == 0) {
         return HAL_UART_INVALID_PARAM;
     }
     
@@ -55,7 +57,7 @@ HAL_UART_Status_t HAL_UART_Transmit(HAL_UART_Instance_t instance,
     }
     
     /* Transmit data using MCU-specific driver */
-    int result = MCU_UART_Transmit(instance, pData, size, timeout);
+    int result = MCU_UART_Transmit(instance, p_data, size, timeout);
     
     if (result < 0) {
         return HAL_UART_ERROR;
@@ -66,13 +68,13 @@ HAL_UART_Status_t HAL_UART_Transmit(HAL_UART_Instance_t instance,
     return HAL_UART_OK;
 }
 
-HAL_UART_Status_t HAL_UART_Receive(HAL_UART_Instance_t instance,
-                                   uint8_t* pData,
+hal_uart_status_t hal_uart_receive(hal_uart_instance_t instance,
+                                   uint8_t* p_data,
                                    uint16_t size,
                                    uint32_t timeout)
 {
     /* Validate parameters */
-    if (instance >= HAL_UART_MAX || pData == NULL || size == 0) {
+    if (instance >= HAL_UART_MAX || p_data == NULL || size == 0) {
         return HAL_UART_INVALID_PARAM;
     }
     
@@ -81,7 +83,7 @@ HAL_UART_Status_t HAL_UART_Receive(HAL_UART_Instance_t instance,
     }
     
     /* Receive data using MCU-specific driver */
-    int result = MCU_UART_Receive(instance, pData, size, timeout);
+    int result = MCU_UART_Receive(instance, p_data, size, timeout);
     
     if (result < 0) {
         return HAL_UART_ERROR;
@@ -92,21 +94,21 @@ HAL_UART_Status_t HAL_UART_Receive(HAL_UART_Instance_t instance,
     return HAL_UART_OK;
 }
 
-HAL_UART_Status_t HAL_UART_TransmitString(HAL_UART_Instance_t instance,
-                                          const char* pString)
+hal_uart_status_t hal_uart_transmit_string(hal_uart_instance_t instance,
+                                           const char* p_string)
 {
     /* Validate parameters */
-    if (instance >= HAL_UART_MAX || pString == NULL) {
+    if (instance >= HAL_UART_MAX || p_string == NULL) {
         return HAL_UART_INVALID_PARAM;
     }
     
-    uint16_t length = strlen(pString);
+    uint16_t length = strlen(p_string);
     
-    return HAL_UART_Transmit(instance, (const uint8_t*)pString, 
+    return hal_uart_transmit(instance, (const uint8_t*)p_string, 
                             length, HAL_UART_TIMEOUT_DEFAULT);
 }
 
-bool HAL_UART_IsBusy(HAL_UART_Instance_t instance)
+bool hal_uart_is_busy(hal_uart_instance_t instance)
 {
     if (instance >= HAL_UART_MAX || !s_uart_initialized[instance]) {
         return false;
@@ -115,7 +117,7 @@ bool HAL_UART_IsBusy(HAL_UART_Instance_t instance)
     return MCU_UART_IsBusy(instance);
 }
 
-HAL_UART_Status_t HAL_UART_DeInit(HAL_UART_Instance_t instance)
+hal_uart_status_t hal_uart_deinit(hal_uart_instance_t instance)
 {
     /* Validate parameter */
     if (instance >= HAL_UART_MAX) {

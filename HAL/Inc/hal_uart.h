@@ -39,7 +39,7 @@ typedef enum {
     HAL_UART_2,
     HAL_UART_3,
     HAL_UART_MAX
-} HAL_UART_Instance_t;
+} hal_uart_instance_t;
 
 /**
  * @brief UART baud rate
@@ -53,7 +53,7 @@ typedef enum {
     HAL_UART_BAUD_230400 = 230400,
     HAL_UART_BAUD_460800 = 460800,
     HAL_UART_BAUD_921600 = 921600
-} HAL_UART_BaudRate_t;
+} hal_uart_baudrate_t;
 
 /**
  * @brief UART word length
@@ -61,7 +61,7 @@ typedef enum {
 typedef enum {
     HAL_UART_WORDLENGTH_8B = 0,
     HAL_UART_WORDLENGTH_9B
-} HAL_UART_WordLength_t;
+} hal_uart_wordlength_t;
 
 /**
  * @brief UART stop bits
@@ -69,7 +69,7 @@ typedef enum {
 typedef enum {
     HAL_UART_STOPBITS_1 = 0,
     HAL_UART_STOPBITS_2
-} HAL_UART_StopBits_t;
+} hal_uart_stopbits_t;
 
 /**
  * @brief UART parity
@@ -78,7 +78,7 @@ typedef enum {
     HAL_UART_PARITY_NONE = 0,
     HAL_UART_PARITY_EVEN,
     HAL_UART_PARITY_ODD
-} HAL_UART_Parity_t;
+} hal_uart_parity_t;
 
 /**
  * @brief UART status codes
@@ -89,17 +89,17 @@ typedef enum {
     HAL_UART_BUSY,
     HAL_UART_TIMEOUT,
     HAL_UART_INVALID_PARAM
-} HAL_UART_Status_t;
+} hal_uart_status_t;
 
 /**
  * @brief UART configuration structure
  */
 typedef struct {
-    HAL_UART_BaudRate_t     BaudRate;
-    HAL_UART_WordLength_t   WordLength;
-    HAL_UART_StopBits_t     StopBits;
-    HAL_UART_Parity_t       Parity;
-} HAL_UART_Config_t;
+    hal_uart_baudrate_t     baudrate;
+    hal_uart_wordlength_t   wordlength;
+    hal_uart_stopbits_t     stopbits;
+    hal_uart_parity_t       parity;
+} hal_uart_config_t;
 
 /*============================================================================*/
 /* PUBLIC FUNCTION PROTOTYPES                                                 */
@@ -111,57 +111,57 @@ typedef struct {
  * @param config Pointer to configuration structure
  * @return HAL_UART_OK if successful
  */
-HAL_UART_Status_t HAL_UART_Init(HAL_UART_Instance_t instance, 
-                                const HAL_UART_Config_t* config);
+hal_uart_status_t hal_uart_init(hal_uart_instance_t instance, 
+                                const hal_uart_config_t* config);
 
 /**
  * @brief Transmit data via UART
  * @param instance UART instance
- * @param pData Pointer to data buffer
+ * @param p_data Pointer to data buffer
  * @param size Number of bytes to transmit
  * @param timeout Timeout in milliseconds
  * @return HAL_UART_OK if successful
  */
-HAL_UART_Status_t HAL_UART_Transmit(HAL_UART_Instance_t instance,
-                                    const uint8_t* pData,
+hal_uart_status_t hal_uart_transmit(hal_uart_instance_t instance,
+                                    const uint8_t* p_data,
                                     uint16_t size,
                                     uint32_t timeout);
 
 /**
  * @brief Receive data via UART
  * @param instance UART instance
- * @param pData Pointer to receive buffer
+ * @param p_data Pointer to receive buffer
  * @param size Number of bytes to receive
  * @param timeout Timeout in milliseconds
  * @return HAL_UART_OK if successful
  */
-HAL_UART_Status_t HAL_UART_Receive(HAL_UART_Instance_t instance,
-                                   uint8_t* pData,
+hal_uart_status_t hal_uart_receive(hal_uart_instance_t instance,
+                                   uint8_t* p_data,
                                    uint16_t size,
                                    uint32_t timeout);
 
 /**
  * @brief Transmit string via UART
  * @param instance UART instance
- * @param pString Pointer to null-terminated string
+ * @param p_string Pointer to null-terminated string
  * @return HAL_UART_OK if successful
  */
-HAL_UART_Status_t HAL_UART_TransmitString(HAL_UART_Instance_t instance,
-                                          const char* pString);
+hal_uart_status_t hal_uart_transmit_string(hal_uart_instance_t instance,
+                                           const char* p_string);
 
 /**
  * @brief Check if UART is busy
  * @param instance UART instance
  * @return true if busy, false otherwise
  */
-bool HAL_UART_IsBusy(HAL_UART_Instance_t instance);
+bool hal_uart_is_busy(hal_uart_instance_t instance);
 
 /**
  * @brief De-initialize UART
  * @param instance UART instance
  * @return HAL_UART_OK if successful
  */
-HAL_UART_Status_t HAL_UART_DeInit(HAL_UART_Instance_t instance);
+hal_uart_status_t hal_uart_deinit(hal_uart_instance_t instance);
 
 #ifdef __cplusplus
 }

@@ -21,9 +21,9 @@
 #include "bsp_button.h"
 
 /* HAL Layer */
-#include "hal_gpio.h"
-#include "hal_uart.h"
-#include "hal_timer.h"
+#include "../../HAL/Inc/hal_gpio.h"
+#include "../../HAL/Inc/hal_uart.h"
+#include "../../HAL/Inc/hal_timer.h"
 
 /* Middleware Layer */
 #include "rtos_interface.h"
@@ -67,7 +67,7 @@ void App_Run(void)
         App_LED_Process();
         
         /* Small delay */
-        HAL_TIMER_DelayMs(10);
+        hal_timer_delay_ms(10);
     }
 }
 
@@ -77,21 +77,18 @@ void App_Run(void)
 
 static void App_SystemInit(void)
 {
-    /* Initialize HAL layers */
-    HAL_GPIO_Init(HAL_GPIO_PORT_A);
-    HAL_GPIO_Init(HAL_GPIO_PORT_B);
-    HAL_GPIO_Init(HAL_GPIO_PORT_C);
+    /* Note: GPIO clock enable is now automatic in pin-based HAL */
     
     /* Initialize UART for debug */
-    HAL_UART_Config_t uart_config = {
-        .BaudRate = HAL_UART_BAUD_115200,
-        .WordLength = HAL_UART_WORDLENGTH_8B,
-        .StopBits = HAL_UART_STOPBITS_1,
-        .Parity = HAL_UART_PARITY_NONE
+    hal_uart_config_t uart_config = {
+        .baudrate = HAL_UART_BAUD_115200,
+        .wordlength = HAL_UART_WORDLENGTH_8B,
+        .stopbits = HAL_UART_STOPBITS_1,
+        .parity = HAL_UART_PARITY_NONE
     };
-    HAL_UART_Init(HAL_UART_1, &uart_config);
+    hal_uart_init(HAL_UART_1, &uart_config);
     
-    /* Initialize BSP */
+    /* Initialize BSP (automatically initializes GPIO pins) */
     BSP_LED_Init();
     BSP_BUTTON_Init();
 }
@@ -116,7 +113,7 @@ static void App_PrintBanner(void)
         "System initialized successfully!\r\n"
         "\r\n";
     
-    HAL_UART_TransmitString(HAL_UART_1, banner);
+    hal_uart_transmit_string(HAL_UART_1, banner);
 }
 
 /*============================================================================*/

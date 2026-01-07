@@ -10,7 +10,7 @@
 /*============================================================================*/
 #include "app_led_control.h"
 #include "bsp_led.h"
-#include "hal_timer.h"
+#include "../../HAL/Inc/hal_timer.h"
 
 /*============================================================================*/
 /* PRIVATE DEFINES                                                            */
@@ -118,21 +118,21 @@ void App_LED_StartupSequence(void)
     /* Light up LEDs in sequence */
     for (uint8_t i = 0; i < BSP_LED_MAX; i++) {
         BSP_LED_On((BSP_LED_t)i);
-        HAL_TIMER_DelayMs(200);
+        hal_timer_delay_ms(200);
     }
     
     /* Turn off LEDs in sequence */
     for (uint8_t i = 0; i < BSP_LED_MAX; i++) {
         BSP_LED_Off((BSP_LED_t)i);
-        HAL_TIMER_DelayMs(200);
+        hal_timer_delay_ms(200);
     }
     
     /* Blink all LEDs together */
     for (uint8_t i = 0; i < 3; i++) {
         BSP_LED_AllOn();
-        HAL_TIMER_DelayMs(100);
+        hal_timer_delay_ms(100);
         BSP_LED_AllOff();
-        HAL_TIMER_DelayMs(100);
+        hal_timer_delay_ms(100);
     }
 }
 

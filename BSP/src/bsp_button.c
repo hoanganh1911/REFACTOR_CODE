@@ -10,15 +10,13 @@
 /*============================================================================*/
 #include "bsp_button.h"
 #include "bsp_config.h"
-#include "hal_gpio.h"
-#include "hal_timer.h"
+#include "../../HAL/Inc/hal_gpio.h"
 
 /*============================================================================*/
 /* PRIVATE TYPES                                                              */
 /*============================================================================*/
 typedef struct {
-    HAL_GPIO_Port_t port;
-    uint16_t        pin;
+    hal_gpio_pin_t pin;
 } BSP_BUTTON_Map_t;
 
 typedef struct {
@@ -32,8 +30,8 @@ typedef struct {
 /* PRIVATE VARIABLES                                                          */
 /*============================================================================*/
 static const BSP_BUTTON_Map_t s_button_map[BSP_BUTTON_MAX] = {
-    {BSP_BUTTON1_PORT, BSP_BUTTON1_PIN},  /* Button 1 */
-    {BSP_BUTTON2_PORT, BSP_BUTTON2_PIN}   /* Button 2 */
+    {BSP_BUTTON1_PIN},  /* Button 1 */
+    {BSP_BUTTON2_PIN}   /* Button 2 */
 };
 
 static BSP_BUTTON_Context_t s_button_context[BSP_BUTTON_MAX];
@@ -46,21 +44,14 @@ static uint32_t s_tick_count = 0;
 
 BSP_BUTTON_Status_t BSP_BUTTON_Init(void)
 {
-    HAL_GPIO_Config_t gpio_config;
-    
-    /* Initialize all button GPIO ports */
+    /* Initialize all button pins */
     for (uint8_t i = 0; i < BSP_BUTTON_MAX; i++) {
-        /* Initialize GPIO port */
-        HAL_GPIO_Init(s_button_map[i].port);
-        
         /* Configure pin as input with pull-up/pull-down */
-        gpio_config.Pin = s_button_map[i].pin;
-        gpio_config.Mode = HAL_GPIO_MODE_INPUT;
-        gpio_config.Pull = (BSP_BUTTON_PRESSED_STATE) ? 
-                          HAL_GPIO_PULL_DOWN : HAL_GPIO_PULL_UP;
-        gpio_config.Speed = HAL_GPIO_SPEED_LOW;
+        hal_gpio_mode_t mode = (BSP_BUTTON_PRESSED_STATE) ? 
+                              HAL_GPIO_MODE_INPUT_PULLDOWN : 
+                              HAL_GPIO_MODE_INPUT_PULLUP;
         
-        if (HAL_GPIO_ConfigPin(s_button_map[i].port, &gpio_config) != HAL_GPIO_OK) {
+        if (hal_gpio_pin_mode(s_button_map[i].pin, mode) != HAL_GPIO_OK) {
             return BSP_BUTTON_ERROR;
         }
         
@@ -84,15 +75,14 @@ BSP_BUTTON_State_t BSP_BUTTON_GetState(BSP_BUTTON_t button)
     }
     
     /* Read pin state */
-    HAL_GPIO_PinState_t pin_state = HAL_GPIO_ReadPin(s_button_map[button].port, 
-                                                       s_button_map[button].pin);
+    hal_gpio_state_t pin_state = hal_gpio_digital_read(s_button_map[button].pin);
     
     /* Convert to button state based on active level */
     if (BSP_BUTTON_PRESSED_STATE) {
-        return (pin_state == HAL_GPIO_PIN_SET) ? 
+        return (pin_state == HAL_GPIO_STATE_HIGH) ? 
                BSP_BUTTON_PRESSED : BSP_BUTTON_RELEASED;
     } else {
-        return (pin_state == HAL_GPIO_PIN_RESET) ? 
+        return (pin_state == HAL_GPIO_STATE_LOW) ? 
                BSP_BUTTON_PRESSED : BSP_BUTTON_RELEASED;
     }
 }
@@ -150,4 +140,3 @@ void BSP_BUTTON_Process(void)
         s_button_context[i].last_state = current;
     }
 }
-
